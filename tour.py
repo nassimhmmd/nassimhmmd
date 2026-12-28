@@ -358,11 +358,7 @@ def build(cal, theme):
     p.append(f'<g class="rider">{bike_topdown(t)}</g>')
     p.append(f'<text x="{PAD_L}" y="{H-9}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" '
              f'font-size="9" fill="{t["text"]}">'
-             f'<tspan fill="{t["text_hi"]}">{total}</tspan> contributions '
-             f'· {len(active)} days ridden</text>')
-    p.append(f'<text x="{W-PAD_R}" y="{H-9}" text-anchor="end" '
-             f'font-family="ui-monospace,SFMono-Regular,Menlo,monospace" '
-             f'font-size="9" fill="{t["text"]}">one lap · {dur:.0f}s</text>')
+             f'<tspan fill="{t["text_hi"]}">{total}</tspan> contributions</text>')
 
     # Per-arrival keyframes: struck, collapsed, rebuilt in the new colour.
     # Blocks always return to full size, or the graph would empty out over
