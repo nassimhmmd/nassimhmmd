@@ -350,10 +350,12 @@ def build(cal, theme):
                       f'fill="url(#spark)" class="s{int(b*400)}"/>')
     p.append(f"<g>{''.join(sparks)}</g>")
     p.append(f"<g>{''.join(cells)}</g>")
-    p.append(f'''<g class="rider">{bike_topdown(t)}
-      <animateMotion dur="{dur:.1f}s" repeatCount="indefinite"
-                     rotate="auto" calcMode="linear" path="{path}"/>
-    </g>''')
+    # The bike rides with CSS, not SMIL animateMotion. SMIL keeps its own
+    # timeline, so anything that restarts one clock and not the other - a
+    # back-navigation restoring the page from cache, say - leaves the bike
+    # running ahead of its own trail until the next reload. One clock for
+    # everything makes that impossible rather than merely unlikely.
+    p.append(f'<g class="rider">{bike_topdown(t)}</g>')
     p.append(f'<text x="{PAD_L}" y="{H-9}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" '
              f'font-size="9" fill="{t["text"]}">'
              f'<tspan fill="{t["text_hi"]}">{total}</tspan> contributions '
@@ -398,6 +400,10 @@ def build(cal, theme):
         kf.append(f".s{int(b*400)}{{opacity:0;"
                   f"animation:s{int(b*400)}k {dur:.1f}s linear infinite}}")
     css = (f'<style>\n' + "\n".join(tl_css) + '\n'
+           f'.rider{{offset-path:path("{path}");offset-rotate:auto;'
+           f'offset-anchor:0 0;animation:ride {dur:.1f}s linear infinite}}\n'
+           f'@keyframes ride{{from{{offset-distance:0%}}'
+           f'to{{offset-distance:100%}}}}\n'
            f'.lean{{animation:lean 2.3s ease-in-out infinite;transform-origin:0 0}}\n'
            f'@keyframes lean{{0%,100%{{transform:scaleY(1)}}'
            f'30%{{transform:scaleY(0.9)}}70%{{transform:scaleY(1.07)}}}}\n'
