@@ -1,0 +1,4 @@
+# Local-only renders; regenerate with simulate.py.
+tsim-*.svg
+*.png
+__pycache__/
